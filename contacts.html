@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Контакты</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        nav {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+        }
+
+        input, textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+            button:hover {
+                background: #0056b3;
+            }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Главная</a> |
+        <strong>Контакты</strong>
+    </nav>
+
+    <h1>Свяжитесь со мной</h1>
+
+    <p><strong>Email:</strong> nelyubov.nikitka@yandex.ru</p>
+
+    <hr>
+
+    <h3>Форма обратной связи</h3>
+    <form action="#">
+        <label for="name">Ваше имя:</label>
+        <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+
+        <label for="email">Ваш Email:</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+        <label for="comment">Текст комментария:</label>
+        <textarea id="comment" name="comment" rows="4" placeholder="Введите ваше сообщение..."></textarea>
+
+        <button type="submit">Отправить сообщение</button>
+    </form>
+
+    <p><small>← Вернуться назад на <a href="index.html">Главную</a></small></p>
+
+</body>
+</html>
