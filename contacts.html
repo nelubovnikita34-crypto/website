@@ -1,77 +1,194 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Контакты</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты и Обратная связь</title>
     <style>
         body {
-            font-family: sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 40px auto;
-            padding: 20px;
+            max-width: 800px;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
         }
 
         nav {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
             margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
         }
 
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 400px;
+            nav a {
+                text-decoration: none;
+                color: #007BFF;
+                font-weight: bold;
+                margin-right: 20px;
+            }
+
+                nav a:hover {
+                    text-decoration: underline;
+                }
+
+        .content-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        input, textarea {
-            padding: 8px;
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
             border: 1px solid #ccc;
             border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
         }
 
         button {
-            background: #007BFF;
+            background-color: #28a745;
             color: white;
             border: none;
-            padding: 10px;
-            cursor: pointer;
+            padding: 12px 20px;
+            font-size: 16px;
             border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
             button:hover {
-                background: #0056b3;
+                background-color: #218838;
             }
+        /* Стили для вывода сообщений */
+        .error-msg {
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .success-box {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="index.html">Главная</a> |
-        <strong>Контакты</strong>
+        <a href="index.html">🏠 Главная</a>
+        <a href="contacts.html">📞 Контакты и связь</a>
     </nav>
 
-    <h1>Свяжитесь со мной</h1>
+    <div class="content-box">
+        <h1>Контактная информация</h1>
+        <p><strong>Email:</strong> project-info@example.com</p>
+        <p><strong>Телефон:</strong> +7 (996) 166-06-64</p>
+        <p><strong>Адрес штаба:</strong> г. Воронеж ул. Перевёрткина, д. 101</p>
 
-    <p><strong>Email:</strong> nelyubov.nikitka@yandex.ru</p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
 
-    <hr>
+        <h2>Форма обратной связи</h2>
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="username">Имя:</label>
+                <input type="text" id="username" placeholder="Введите ваше имя">
+            </div>
 
-    <h3>Форма обратной связи</h3>
-    <form action="#">
-        <label for="name">Ваше имя:</label>
-        <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+            <div class="form-group">
+                <label for="useremail">Email:</label>
+                <input type="text" id="useremail" placeholder="name@example.com">
+            </div>
 
-        <label for="email">Ваш Email:</label>
-        <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+            <div class="form-group">
+                <label for="usercomment">Комментарий:</label>
+                <textarea id="usercomment" rows="4" placeholder="Напишите ваш комментарий..."></textarea>
+            </div>
 
-        <label for="comment">Текст комментария:</label>
-        <textarea id="comment" name="comment" rows="4" placeholder="Введите ваше сообщение..."></textarea>
+            <button type="submit">Отправить форму</button>
+        </form>
 
-        <button type="submit">Отправить сообщение</button>
-    </form>
+        <div id="responseContainer"></div>
+    </div>
 
-    <p><small>← Вернуться назад на <a href="index.html">Главную</a></small></p>
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+            // Отменяем стандартную отправку формы, чтобы страница не перезагружалась
+            event.preventDefault();
+
+            // Забираем значения полей и убираем лишние пробелы по краям
+            const name = document.getElementById('username').value.trim();
+            const email = document.getElementById('useremail').value.trim();
+            const comment = document.getElementById('usercomment').value.trim();
+
+            const container = document.getElementById('responseContainer');
+
+            // Очищаем контейнер от старых сообщений перед новой проверкой
+            container.innerHTML = '';
+
+            // 1. Проверка на пустые поля
+            if (name === '' || email === '' || comment === '') {
+                const errorParagraph = document.createElement('p');
+                errorParagraph.className = 'error-msg';
+                errorParagraph.textContent = 'Ошибка: Все поля формы обязательны для заполнения!';
+                container.appendChild(errorParagraph);
+                return; // Останавливаем выполнение функции
+            }
+
+            // 2. Проверка email на валидность (простейшее регулярное выражение)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                const errorParagraph = document.createElement('p');
+                errorParagraph.className = 'error-msg';
+                errorParagraph.textContent = 'Ошибка: Введен некорректный адрес электронной почты!';
+                container.appendChild(errorParagraph);
+                return; // Останавливаем выполнение функции
+            }
+
+            // 3. Если всё ок — создаем элемент с приветствием и введёнными данными
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-box';
+
+            // Наполняем его параграфами, как требуется в задании
+            successDiv.innerHTML = `
+                <p><strong>Форма успешно отправлена!</strong></p>
+                <p>Привет, <strong>${name}</strong>!</p>
+                <p>Мы получили твой email: <em>${email}</em></p>
+                <p>Твой комментарий: "${comment}"</p>
+            `;
+
+            container.appendChild(successDiv);
+
+            // Сбрасываем поля формы после успешной отправки
+            document.getElementById('feedbackForm').reset();
+        });
+    </script>
 
 </body>
 </html>
